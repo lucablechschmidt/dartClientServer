@@ -39,6 +39,7 @@ Die Meilensteine sind in der Reihenfolge nummeriert, in der sie umgesetzt werden
 | M12 | Betrieb und Härtung, inkl. Ingress prüfen (Caddy, Rate-Limit) | fertig (Stromtest bestanden, Updates von Hand), Abnahme am Handy offen | M6 und M4c |
 | M13 | Code-Review und Konsolidierung | A–F fertig, Messung am Pi höchstens 90 ms (B); `synchronous` (E16) und Tastenfarben (E17) entschieden | – |
 | M14 | Styling: Desktop-Layout, dezente Animationen | fertig bis Schritt 3 (wartet auf Abnahme am Board) | – |
+| M15 | Training: Checkouts, Random Player | geplant | – |
 
 Jeder Meilenstein hat einen Detailplan `docs/mN-plan.md`; umgesetzte liegen in `docs/archive/`, ihre noch offene Abnahme am Board sammelt `docs/test-pi.md`.
 
@@ -333,6 +334,21 @@ Detailplan: `docs/archive/m14-plan.md`.
 - [ ] nach Abnahme am Board: Animationen 3 und 8 (§4.4)
 
 **DoD:** siehe `docs/archive/m14-plan.md` §5. Abnahme am Board: `docs/test-pi.md`.
+
+---
+
+## M15 – Training
+
+**Ziel:** Allein am Board üben, ohne dass es in Statistik oder Erfolge eingeht.
+
+Detailplan: `docs/m15-plan.md`.
+
+- [ ] Menüpunkt „Training“ und Auswahl `/training`
+- [ ] Checkouts: zufällige Finishes, je 9 Darts
+- [ ] Random Player: gegen ein gewonnenes Leg von früher, Auflösung am Ende
+- [ ] Browser-Tests und Doku
+
+**DoD:** siehe `docs/m15-plan.md` §7.
 
 ---
 
