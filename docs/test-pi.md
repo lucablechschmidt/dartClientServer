@@ -101,6 +101,14 @@ Plan: `archive/m14-plan.md` §0, §4.4, §5.
 - [ ] Mit „Bewegung reduzieren“ (System-Einstellung) läuft keine Animation.
 - Nach der Abnahme kommt Schritt 3 als Code (Kandidaten 3 und 8, `archive/m14-plan.md` §4.4; Checkliste in `project.md` M14).
 
+## M15 – Training
+
+Plan: `m15-plan.md` §7.
+
+- [ ] Checkouts am Handy: ein paar Finishes werfen, mit Undo zurück ins vorige Finish und einmal neu laden; beenden zeigt die Zusammenfassung.
+- [ ] Random Player am Handy bis zum Ende, mit Undo und einem Reload mittendrin; vor dem Ende ist der Gegner nirgends zu erkennen.
+- [ ] Danach sind Statistik, Rangliste, Erfolge und Verlauf unverändert.
+
 ## Nachträge ohne eigenen Plan (11.–19.11.2026)
 
 Features, die nach dem Archivieren der Pläne direkt umgesetzt wurden (Commits vom 11., 17. und 19.11.2026); die Regeln stehen in `legacy-analysis.md` §9, `architecture.md` E8 und `theme.md`.

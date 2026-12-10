@@ -39,7 +39,7 @@ Die Meilensteine sind in der Reihenfolge nummeriert, in der sie umgesetzt werden
 | M12 | Betrieb und Härtung, inkl. Ingress prüfen (Caddy, Rate-Limit) | fertig (Stromtest bestanden, Updates von Hand), Abnahme am Handy offen | M6 und M4c |
 | M13 | Code-Review und Konsolidierung | A–F fertig, Messung am Pi höchstens 90 ms (B); `synchronous` (E16) und Tastenfarben (E17) entschieden | – |
 | M14 | Styling: Desktop-Layout, dezente Animationen | fertig bis Schritt 3 (wartet auf Abnahme am Board) | – |
-| M15 | Training: Checkouts, Random Player | geplant | – |
+| M15 | Training: Checkouts, Random Player | fertig, DoD am Handy offen | – |
 
 Jeder Meilenstein hat einen Detailplan `docs/mN-plan.md`; umgesetzte liegen in `docs/archive/`, ihre noch offene Abnahme am Board sammelt `docs/test-pi.md`.
 
@@ -343,15 +343,15 @@ Detailplan: `docs/archive/m14-plan.md`.
 
 Detailplan: `docs/m15-plan.md`.
 
-- [ ] Menüpunkt „Training“ und Auswahl `/training`
-- [ ] Checkouts: zufällige Finishes, je 9 Darts
-- [ ] Random Player: gegen ein gewonnenes Leg von früher, Auflösung am Ende
-- [ ] Browser-Tests und Doku
+- [x] Menüpunkt „Training“ und Auswahl `/training`
+- [x] Checkouts: zufällige Finishes, je 9 Darts
+- [x] Random Player: gegen ein gewonnenes Leg von früher, Auflösung am Ende
+- [x] Browser-Tests und Doku
 
-**DoD:** siehe `docs/m15-plan.md` §7.
+**DoD:** siehe `docs/m15-plan.md` §7. Abnahme am Handy: `docs/test-pi.md` M15.
 
 ---
 
 ## Entscheidungen
 
-Alle geklärten Fragen stehen als Entscheidungen E1–E18 in `docs/architecture.md` §11. Offene Fragen stehen im jeweiligen Plan unter „Offene Fragen“ (Defaults gelten ohne Antwort).
+Alle geklärten Fragen stehen als Entscheidungen E1–E19 in `docs/architecture.md` §11. Offene Fragen stehen im jeweiligen Plan unter „Offene Fragen“ (Defaults gelten ohne Antwort).

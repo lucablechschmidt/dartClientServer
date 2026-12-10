@@ -1,7 +1,7 @@
 # M15-Plan – Training
 
 > Detailplan zu `project.md` M15 (10.12.2026). Neuer Bereich „Training“ im Spielmenü unter „Turnier“, zuerst mit zwei Varianten: **Checkouts** und **Random Player**. Weitere können folgen.
-> Stand: Entwurf, noch nichts umgesetzt. Offene Fragen in §8.
+> Stand: umgesetzt (10.12.2026) mit den Defaults aus §8; offen sind die Abnahme am Handy (`test-pi.md` M15) und die Fragen 8 und 9.
 
 ---
 
@@ -139,7 +139,7 @@ Training
 - Gespielt wird genau ein Leg.
 - Name und Datum kommen mit den Aufnahmen aufs Gerät, werden aber erst am Ende angezeigt.
 
-Frage: Für mehr abwechlungsreiche Spiele können alle Aufnahmen bis aufs Finish und ggf erste Punkte zufällig passieren; Ist das umsetzbar?
+Frage: Für mehr abwechlungsreiche Spiele können alle Aufnahmen bis aufs Finish und ggf erste Punkte zufällig passieren; Ist das umsetzbar? → Ja, Vorschlag in §8 Frage 8.
 
 ## 5. Code
 
@@ -184,3 +184,9 @@ Jeder Schritt ist ein Commit, Domäne test-first.
 5. **Random Player: In/Out-Regeln müssen auch passen**, nicht nur die Startpunktzahl? Default: ja, sonst kann der Gegner mit einem Wurf gewinnen, der bei dir nicht gilt.
 6. **Random Player: Max. Average bezogen auf das gespielte Leg** oder auf das ganze Spiel? Default: das Leg, denn genau gegen das spielst du.
 7. **Random Player: eigene alte Spiele als Gegner erlauben?** Default: ja.
+8. **Random Player: Aufnahmen zufällig statt wie gespeichert** (Frage aus §4.2)? Umsetzbar. Fest bleiben die Finish-Aufnahme und bei Double/Triple In alles bis zu den ersten Punkten. Zwei Wege für den Teil dazwischen:
+   - a) **Mischen:** dieselben Aufnahmen in zufälliger Reihenfolge. Summe, Dartzahl und Average bleiben, das Finish passt weiterhin. Kleiner Aufwand (Busts bleiben an ihrem Platz).
+   - b) **Neu würfeln:** erfundene Aufnahmen mit derselben Gesamtsumme und Anzahl. Mehr Abwechslung, aber deutlich mehr Aufwand (glaubwürdige Darts), und man spielt nicht mehr gegen das echte Leg.
+
+   Default: wie gespeichert (§4.2). Empfehlung, falls es abwechslungsreicher werden soll: a.
+9. **Random Player: laufendes Spiel im Setup zum Weiterspielen anbieten?** Nach einem Reload geht es weiter; wer aber die App verlässt und wieder über das Menü kommt, landet im Setup, und „Starten“ ersetzt das laufende Spiel. Default: so lassen.
