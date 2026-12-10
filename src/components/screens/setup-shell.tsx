@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { PlayerPicker } from "@/components/darts/player-picker";
 import { FoldCard } from "@/components/ui/fold-card";
 import { BackButton } from "@/components/ui/back-button";
@@ -170,23 +170,38 @@ export function SetupShell({
         )}
       </PageFrame>
 
-      <div className="sticky bottom-0 bg-bg-grouped pt-3 pb-safe-min">
-        <div className={pageColumn()}>
-          {error && <FormError centered>{error}</FormError>}
-          <button
-            type="submit"
-            form={FORM_ID}
-            disabled={!canStart(order.length) || starting}
-            aria-busy={starting || undefined}
-            className="flex min-h-cta w-full items-center justify-between rounded-panel bg-accent px-5 text-lg font-bold text-on-accent disabled:opacity-40"
-          >
-            {startLabel ?? texts.start}
-            <ArrowRightIcon className="size-icon" />
-          </button>
-          <p className="mt-2 text-center text-xs text-fg-muted">
-            {[texts.summaryPlayers.replace("{n}", String(order.length)), ...summary].join(" · ")}
-          </p>
-        </div>
+      <StartBar
+        label={startLabel ?? texts.start}
+        summary={[texts.summaryPlayers.replace("{n}", String(order.length)), ...summary].join(" · ")}
+        error={error}
+        type="submit"
+        form={FORM_ID}
+        disabled={!canStart(order.length) || starting}
+        aria-busy={starting || undefined}
+      />
+    </div>
+  );
+}
+
+/** The start button at the bottom of a setup, with an error above it and a summary of the choices below. */
+export function StartBar({
+  label,
+  summary,
+  error,
+  ...button
+}: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; summary: string; error: string | null }) {
+  return (
+    <div className="sticky bottom-0 bg-bg-grouped pt-3 pb-safe-min">
+      <div className={pageColumn()}>
+        {error && <FormError centered>{error}</FormError>}
+        <button
+          {...button}
+          className="flex min-h-cta w-full items-center justify-between rounded-panel bg-accent px-5 text-lg font-bold text-on-accent disabled:opacity-40"
+        >
+          {label}
+          <ArrowRightIcon className="size-icon" />
+        </button>
+        <p className="mt-2 text-center text-xs text-fg-muted">{summary}</p>
       </div>
     </div>
   );
@@ -205,14 +220,19 @@ export function ScoreChoice({
   options,
   onChange,
   customLabel,
+  name = "startScore",
+  range = CUSTOM_SCORE,
 }: {
   title: string;
   subtitle: string;
   value: number;
   options: readonly Choice<number>[];
   onChange: (v: number) => void;
-  /** Label of the last entry, a field for an own score (CUSTOM_SCORE). */
+  /** Label of the last entry, a field for an own number within `range`. */
   customLabel: string;
+  /** Another big number than the start score (training: the opponent's maximum average). */
+  name?: string;
+  range?: { min: number; max: number };
 }) {
   return (
     <div className="flex items-center gap-3">
@@ -224,14 +244,14 @@ export function ScoreChoice({
         <span className="text-xs text-fg-muted">{subtitle}</span>
       </span>
       <ChoiceMenu
-        name="startScore"
+        name={name}
         label={title}
         value={value}
         onChange={onChange}
         options={options}
         align="end"
         last={({ selected, close }) => (
-          <ChoiceNumberField label={customLabel} value={value} selected={selected} onChange={onChange} close={close} {...CUSTOM_SCORE} />
+          <ChoiceNumberField label={customLabel} value={value} selected={selected} onChange={onChange} close={close} {...range} />
         )}
       >
         {(current, open) => (

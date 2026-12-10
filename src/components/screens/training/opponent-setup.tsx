@@ -1,0 +1,106 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { RuleTile, ruleChoices, SCORE_CHOICES, ScoreChoice, SetupCard, StartBar, type Rule } from "@/components/screens/setup-shell";
+import { isStoredOpponent, opponentKey } from "@/components/training/opponent-storage";
+import { useStored } from "@/components/training/use-stored";
+import { BackButton } from "@/components/ui/back-button";
+import type { Choice } from "@/components/ui/choice-menu";
+import { PageFrame } from "@/components/ui/page-frame";
+import { useAsyncAction } from "@/components/ui/use-async-action";
+import type { InvalidInput } from "@/domain/game";
+import { newOpponentTraining, type FindOpponentResult, type OpponentFilter } from "@/domain/training/opponent";
+import type { Texts } from "@/i18n/de";
+
+type Props = {
+  playerId: string;
+  texts: Texts["training"];
+  setupTexts: Texts["newGame"];
+  back: string;
+  onFind: (filter: OpponentFilter) => Promise<FindOpponentResult | InvalidInput>;
+};
+
+/** The menu's value for "no limit". */
+const ANY = 0;
+const AVERAGES = [40, 50, 60, 80];
+const AVERAGE_RANGE = { min: 20, max: 180 };
+
+/** Setup of "Random Player" (m15-plan §3.3): start score and rules like in X01, and the opponent's maximum average. */
+export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Props) {
+  const t = texts.randomPlayer;
+  const router = useRouter();
+  const [, save] = useStored(opponentKey(playerId), isStoredOpponent);
+  const [startScore, setStartScore] = useState(501);
+  const [inRule, setInRule] = useState<Rule>("single");
+  const [outRule, setOutRule] = useState<Rule>("double");
+  const [maxAverage, setMaxAverage] = useState(ANY);
+  const find = useAsyncAction(onFind, (result, filter) => {
+    if (!result.ok) return;
+    save({ training: newOpponentTraining(result.opponent, filter), aborted: false });
+    router.push("/training/random-player/play");
+  });
+  const averages: Choice<number>[] = [...AVERAGES.map((value) => ({ value, label: String(value) })), { value: ANY, label: t.anyAverage }];
+  const averageText = maxAverage === ANY ? t.summaryAny : t.summaryAverage.replace("{n}", String(maxAverage));
+
+  return (
+    <div className="flex flex-1 flex-col bg-bg-grouped px-4 text-fg">
+      <PageFrame className="flex-1 gap-4 pb-4">
+        <div className="flex">
+          <BackButton href="/training" label={back} />
+        </div>
+        <div>
+          <h1 className="text-title font-bold tracking-tight">{t.title}</h1>
+          <p className="text-sm text-fg-muted">{texts.title}</p>
+        </div>
+        <SetupCard>
+          <ScoreChoice
+            title={setupTexts.startScore}
+            subtitle={setupTexts.cardSubtitles.x01}
+            value={startScore}
+            options={SCORE_CHOICES}
+            onChange={setStartScore}
+            customLabel={setupTexts.customScore}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <RuleTile
+              name="inRule"
+              label={setupTexts.inRule}
+              value={inRule}
+              onChange={setInRule}
+              options={ruleChoices(setupTexts.inNames)}
+            />
+            <RuleTile
+              name="outRule"
+              label={setupTexts.outRule}
+              value={outRule}
+              onChange={setOutRule}
+              options={ruleChoices(setupTexts.outNames)}
+            />
+          </div>
+        </SetupCard>
+        <SetupCard>
+          <ScoreChoice
+            name="maxAverage"
+            title={t.maxAverage}
+            subtitle={t.maxAverageSubtitle}
+            value={maxAverage}
+            options={averages}
+            onChange={setMaxAverage}
+            customLabel={t.customAverage}
+            range={AVERAGE_RANGE}
+          />
+        </SetupCard>
+      </PageFrame>
+      <StartBar
+        label={t.start}
+        summary={[startScore, averageText].join(" · ")}
+        error={find.error ? t.errors[find.error] : null}
+        type="button"
+        disabled={find.pending}
+        aria-busy={find.pending || undefined}
+        onClick={() => find.run({ rules: { startScore, inRule, outRule }, maxAverage: maxAverage === ANY ? null : maxAverage })}
+      />
+    </div>
+  );
+}
