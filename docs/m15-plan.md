@@ -47,7 +47,7 @@ Zählt nicht für Statistik und Erfolge
 │ Zufällige Finishes, je 9 Darts     │
 ├────────────────────────────────────┤
 │ Random Player                    › │
-│ Gegen ein echtes Spiel von früher  │
+│ Gegen ein echten Spieler von früher│
 └────────────────────────────────────┘
 ```
 
@@ -92,14 +92,14 @@ Training
 ```
 
 - Startpunktzahl und Regeln wie im X01-Setup (`ScoreChoice`, `RuleTile`).
-- Max. Average im selben Bauteil wie die Startpunktzahl: 40, 50, 60, 80, „egal“ und ein eigener Wert (20–180). Default 50.
+- Max. Average im selben Bauteil wie die Startpunktzahl: 40, 50, 60, 80, „egal“ und ein eigener Wert (20–180). Default egal.
 - Gibt es keinen passenden Gegner: Fehlermeldung „Kein passendes Spiel gefunden. Average erhöhen oder andere Startpunktzahl wählen.“
 
 ### 3.4 Zählscreen `/training/random-player/play`
 
-- Der normale X01-Zählscreen (`StandardBoard`) mit zwei Panels: eigener Name und „???“.
+- Der normale X01-Zählscreen (`StandardBoard`) mit zwei Panels: eigener Name und „Bot“.
 - Anwurf: vor dem ersten Dart ein Panel antippen, wie beim normalen Spiel. Default: ich.
-- Nach der eigenen Aufnahme erscheint die Aufnahme des Gegners nach etwa einer Sekunde in dessen Panel, solange ist das Keypad gesperrt.
+- Nach der eigenen Aufnahme erscheint die Aufnahme des Gegners nach etwa halben Sekunde in dessen Panel, solange ist das Keypad gesperrt.
 - Undo nimmt den letzten **eigenen** Dart zurück, eine danach geworfene Gegner-Aufnahme verschwindet mit. Wirft der Gegner danach erneut, wirft er dasselbe.
 
 ### 3.5 Ende mit Auflösung
@@ -138,6 +138,8 @@ Training
 - Der Gegner wirft die Aufnahmen dieses Legs in der gespeicherten Reihenfolge. Weil das Leg mit einem Checkout endet, gehen ihm die Aufnahmen nie aus.
 - Gespielt wird genau ein Leg.
 - Name und Datum kommen mit den Aufnahmen aufs Gerät, werden aber erst am Ende angezeigt.
+
+Frage: Für mehr abwechlungsreiche Spiele können alle Aufnahmen bis aufs Finish und ggf erste Punkte zufällig passieren; Ist das umsetzbar?
 
 ## 5. Code
 
