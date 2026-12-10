@@ -17,6 +17,16 @@ import {
 /** `keypad` names the group of keys for screen readers (R-29). */
 export type KeypadTexts = { keypad: string; bull: string; undo: string; double: string; triple: string; miss: string };
 
+/** The keypad's texts out of a bigger block that holds them (`de.game`). */
+export const keypadTexts = ({ keypad, bull, undo, double, triple, miss }: KeypadTexts): KeypadTexts => ({
+  keypad,
+  bull,
+  undo,
+  double,
+  triple,
+  miss,
+});
+
 type Props = {
   onDart: (dart: Dart) => void;
   onUndo: () => void;

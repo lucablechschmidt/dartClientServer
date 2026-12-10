@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { Keypad } from "@/components/darts/keypad";
+import { Keypad, keypadTexts } from "@/components/darts/keypad";
 import { ScoreGrid } from "@/components/darts/score-grid";
 import { useMaximumSound } from "@/components/darts/use-maximum-sound";
 import { useVisitSync, type ActionReply as Reply, type MatchViewLike } from "@/components/darts/use-visit-sync";
@@ -254,7 +254,7 @@ export function ScoreboardScreen({
 
   const keypad = (
     <Keypad
-      texts={{ keypad: texts.keypad, bull: texts.bull, undo: texts.undo, double: texts.double, triple: texts.triple, miss: texts.miss }}
+      texts={keypadTexts(texts)}
       canThrow={enterOk}
       canUndo={undoOk}
       onDart={throwDart}
