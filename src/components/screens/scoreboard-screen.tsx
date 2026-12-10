@@ -5,6 +5,7 @@ import { Keypad } from "@/components/darts/keypad";
 import { ScoreGrid } from "@/components/darts/score-grid";
 import { useMaximumSound } from "@/components/darts/use-maximum-sound";
 import { useVisitSync, type ActionReply as Reply, type MatchViewLike } from "@/components/darts/use-visit-sync";
+import { useWakeLock } from "@/components/darts/use-wake-lock";
 import { ConfirmSheet } from "@/components/ui/confirm-sheet";
 import { useAsyncAction } from "@/components/ui/use-async-action";
 import {
@@ -131,6 +132,8 @@ export function ScoreboardScreen({
   const legClosed = closedLeg === legKey(state);
   const view = useMemo(() => projectMatch(state, initial.names, legClosed), [state, initial.names, legClosed]);
   const board = view.board;
+  // the screen stays on during a running game, also between two legs and for those only watching
+  useWakeLock(isOpen && view.progress !== "finished");
   const playerIds = state.players;
   const rules = scoreLine(view, playerIds, texts) ?? headerTitle(state.mode, initial.rules, texts);
   const unsaved = pending > 1 ? texts.unsavedVisits.replace("{n}", String(pending)) : pending === 1 ? texts.unsavedVisit : texts.unsaved;
