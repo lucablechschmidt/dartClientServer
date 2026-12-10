@@ -31,6 +31,7 @@ describe("GameMenu overview", () => {
     expect(screen.getByRole("link", { name: modes.x01 })).toHaveAttribute("href", "/new/x01");
     expect(screen.getByRole("link", { name: modes.cricket })).toHaveAttribute("href", "/new/cricket");
     expect(screen.getByRole("link", { name: modes.splitscore })).toHaveAttribute("href", "/new/splitscore");
+    expect(screen.getByRole("link", { name: de.gameMenu.training })).toHaveAttribute("href", "/training");
   });
   it("relativeTime rounds to minutes and hours", () => {
     expect(relativeTime(now - 20_000, now, de.overview)).toBe(o.justNow);

@@ -42,6 +42,9 @@ export function GameMenu({ texts, overviewTexts, matches, recent = null, now }: 
           <ButtonLink href="/tournaments" className="tap-feedback py-3 text-fluid-lg">
             {texts.tournaments}
           </ButtonLink>
+          <ButtonLink href="/training" className="tap-feedback py-3 text-fluid-lg">
+            {texts.training}
+          </ButtonLink>
         </PageFrame>
       </nav>
       {matches.length > 0 && (

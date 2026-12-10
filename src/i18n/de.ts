@@ -150,6 +150,7 @@ export const de = {
     title: "Neues Spiel",
     modes: modeNames,
     tournaments: "Turniere",
+    training: "Training",
   },
   overview: {
     title: "Laufende Spiele",
@@ -348,6 +349,19 @@ export const de = {
       "bearly-never-halved": { name: "Ein gutes Pferd", how: "SplitScore ohne Halbierung mit genau 175 Punkten beendet." },
       almostDone: { name: "Done but not finished", how: "Im Cricket alle Felder zu, ohne einen Punkt zu haben, und trotzdem gewonnen." },
       "jj-nine": { name: "JJ „Nine“ McCarthy", how: "Erziele die besten 9 Punkte möglich (T1T1T1)." },
+    },
+  },
+  /** M15: practising alone; nothing of it is stored on the server. */
+  training: {
+    title: "Training",
+    note: "Zählt nicht für Statistik und Erfolge",
+    checkouts: {
+      title: "Checkouts",
+      subtitle: "Zufällige Finishes, je 9 Darts",
+    },
+    randomPlayer: {
+      title: "Random Player",
+      subtitle: "Gegen einen echten Spieler von früher",
     },
   },
   ui: {
