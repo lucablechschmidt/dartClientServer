@@ -109,7 +109,7 @@ export function CheckoutScreen({ playerId, texts, game }: Props) {
             <p className="text-fluid-sm text-fg-muted tabular-nums">
               {t.made.replace("{made}", String(summary.made)).replace("{n}", String(summary.attempted))}
             </p>
-            <p className="text-fluid-xl font-bold tabular-nums" aria-label={`${t.rest} ${player.score}`} data-score>
+            <p className="text-display font-bold tabular-nums" aria-label={`${t.rest} ${player.score}`} data-score>
               {player.score}
             </p>
             <p className="text-fluid-sm tabular-nums">

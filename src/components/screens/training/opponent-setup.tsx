@@ -35,9 +35,15 @@ export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Pro
   const [inRule, setInRule] = useState<Rule>("single");
   const [outRule, setOutRule] = useState<Rule>("double");
   const [maxAverage, setMaxAverage] = useState(ANY);
-  const find = useAsyncAction(onFind, (result, filter) => {
-    if (!result.ok) return;
-    save({ training: newOpponentTraining(result.opponent, filter), aborted: false });
+  const filter: OpponentFilter = { rules: { startScore, inRule, outRule }, maxAverage: maxAverage === ANY ? null : maxAverage };
+  /** The choices the last search failed for: the error goes away once they change. */
+  const [failed, setFailed] = useState<string | null>(null);
+  const find = useAsyncAction(onFind, (result, searched) => {
+    if (!result.ok) {
+      setFailed(JSON.stringify(searched));
+      return;
+    }
+    save({ training: newOpponentTraining(result.opponent, searched), aborted: false });
     router.push("/training/random-player/play");
   });
   const averages: Choice<number>[] = [...AVERAGES.map((value) => ({ value, label: String(value) })), { value: ANY, label: t.anyAverage }];
@@ -95,11 +101,11 @@ export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Pro
       <StartBar
         label={t.start}
         summary={[startScore, averageText].join(" · ")}
-        error={find.error ? t.errors[find.error] : null}
+        error={find.error && failed === JSON.stringify(filter) ? t.errors[find.error] : null}
         type="button"
         disabled={find.pending}
         aria-busy={find.pending || undefined}
-        onClick={() => find.run({ rules: { startScore, inRule, outRule }, maxAverage: maxAverage === ANY ? null : maxAverage })}
+        onClick={() => find.run(filter)}
       />
     </div>
   );
