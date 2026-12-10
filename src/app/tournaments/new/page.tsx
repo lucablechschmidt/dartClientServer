@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { TournamentSetup } from "@/components/screens/tournament/tournament-setup";
+import { sortForSelection } from "@/domain/player";
 import { de } from "@/i18n/de";
 import { createGuestAction } from "@/server/player-actions";
 import { listPlayers } from "@/server/player-service";
@@ -11,10 +12,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 export const metadata: Metadata = { title: de.tournaments.newTournament };
 
 async function Setup() {
-  const { deps } = await requireSession();
+  const { deps, session } = await requireSession();
   return (
     <TournamentSetup
-      players={listPlayers(deps)}
+      players={sortForSelection(listPlayers(deps), session.playerId)}
       texts={de.newGame}
       tournamentTexts={de.tournaments}
       commonTexts={{ back: de.ui.back, save: de.players.save, cancel: de.players.cancel }}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CricketSetup, EliminationSetup, SplitScoreSetup } from "@/components/screens/mode-setups";
 import { X01Setup } from "@/components/screens/x01-setup";
 import { MODE_IDS, type ModeId } from "@/domain/game";
+import { sortForSelection } from "@/domain/player";
 import { de } from "@/i18n/de";
 import { createMatchAction } from "@/server/match-actions";
 import { createGuestAction } from "@/server/player-actions";
@@ -20,12 +21,12 @@ const SETUPS = { x01: X01Setup, cricket: CricketSetup, elimination: EliminationS
 async function Setup({ params }: { params: Promise<{ mode: string }> }) {
   const { mode } = await params;
   if (!(MODE_IDS as readonly string[]).includes(mode)) notFound();
-  const { deps } = await requireSession();
+  const { deps, session } = await requireSession();
   const ModeSetup = SETUPS[mode as ModeId];
   const rules = rulesOf(mode as ModeId);
   return (
     <ModeSetup
-      players={listPlayers(deps)}
+      players={sortForSelection(listPlayers(deps), session.playerId)}
       texts={de.newGame}
       commonTexts={{ back: de.ui.back, save: de.players.save, cancel: de.players.cancel }}
       onStart={createMatchAction}

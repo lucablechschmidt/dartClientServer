@@ -25,11 +25,14 @@ type Props = {
   texts: PlayerPickerTexts;
 };
 
-/** One letter per player, two where an earlier player already has that letter (Figma: "H" Haflinger, "HI" Hippo). */
+/**
+ * One letter per player, two where an earlier player already has that letter (Figma: "H" Haflinger, "HI" Hippo).
+ * "Earlier" is by creation, regular players before guests, so the letters do not depend on who is logged in.
+ */
 export function initials(players: Player[]): Record<string, string> {
   const taken = new Set<string>();
   const out: Record<string, string> = {};
-  for (const p of players) {
+  for (const p of [...players].sort((a, b) => Number(isGuest(a)) - Number(isGuest(b)) || a.createdAt - b.createdAt)) {
     const one = p.name.slice(0, 1).toUpperCase();
     const label = taken.has(one) ? p.name.slice(0, 2).toUpperCase() : one;
     taken.add(label);

@@ -39,6 +39,15 @@ export const isGuest = (player: Pick<Player, "guestUntil">): boolean => player.g
 /** Regular player always; guest only while their time has not expired. */
 export const isListed = (player: Pick<Player, "guestUntil">, now: number): boolean => player.guestUntil === null || player.guestUntil > now;
 
+/**
+ * Order of the player selection: the own player first, then the regular players by name,
+ * then the guests by name (so a new guest shows up near the "add guest" button).
+ */
+export function sortForSelection(players: readonly Player[], ownId: string): Player[] {
+  const rank = (p: Player) => (p.id === ownId ? 0 : isGuest(p) ? 2 : 1);
+  return [...players].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "de"));
+}
+
 /** Error on create/rename/delete; names are unique across all players (case-insensitive), guests included. */
 export type PlayerError = "name-taken" | "invalid-name" | "player-in-match" | "forbidden" | "not-found";
 export type PlayerResult = { ok: true } | { ok: false; reason: PlayerError };
