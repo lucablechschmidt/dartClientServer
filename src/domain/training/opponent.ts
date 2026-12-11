@@ -1,13 +1,16 @@
 import { currentLeg, matchWinner, type MatchState } from "../game/match";
+import { visitScore } from "../game/scoring";
 import { newLeg } from "../game/state";
 import type { Dart, LegState, ModeId, PlayerId, Rules, Visit } from "../game/types";
 import { x01Stats } from "../stats/x01";
+import { draw } from "../tournament/schedule";
 import { applyDart as applyX01, undoDart as undoX01 } from "../x01/apply";
 import { currentPlayer, dartsThrown, isLegFinished, winnerOf } from "../x01/selectors";
 
 /**
  * Training "Random Player" (m15-plan §4.2): one X01 leg against a leg somebody won earlier, whose visits
- * are thrown again in their order. That leg ends with a checkout, so the opponent never runs out of visits.
+ * are thrown again, mixed up (`shuffleVisits`). That leg ends with a checkout, so the opponent never runs
+ * out of visits.
  */
 
 /** What the opponent has to match: start score and in/out rules, and an upper limit for the leg's average. */
@@ -48,6 +51,26 @@ export function opponentCandidates(matches: readonly PastMatch[], { rules, maxAv
       }))
       .filter((o) => maxAverage === null || o.average <= maxAverage);
   });
+}
+
+/**
+ * The same visits in another order, so a leg met again plays differently; total, darts and average stay.
+ * The finish stays last, and with double or triple in everything up to the first points stays too. Busts
+ * keep their place and visits only move between them: each bust still happens at the rest it happened at.
+ */
+export function shuffleVisits(visits: readonly ScriptVisit[], inRule: Rules["inRule"], randomInt: (n: number) => number): ScriptVisit[] {
+  const last = visits.length - 1;
+  const opening = inRule === "single" ? 0 : visits.findIndex((v) => visitScore({ playerId: OPPONENT, ...v }) > 0) + 1;
+  const fixed = Math.min(opening, last);
+  const mixed = visits.slice(0, fixed);
+  let between: ScriptVisit[] = [];
+  for (const v of visits.slice(fixed, last)) {
+    if (v.isBust) {
+      mixed.push(...draw(between, randomInt), v);
+      between = [];
+    } else between.push(v);
+  }
+  return [...mixed, ...draw(between, randomInt), ...visits.slice(last)];
 }
 
 /** The two players of the training leg. */

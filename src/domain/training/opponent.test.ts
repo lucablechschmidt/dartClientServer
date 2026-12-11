@@ -11,6 +11,7 @@ import {
   opponentCandidates,
   opponentDue,
   OPPONENT,
+  shuffleVisits,
   throwOpponent,
   undoDart,
   type Opponent,
@@ -76,6 +77,43 @@ describe("opponent candidates", () => {
     expect(found.map((o) => o.name)).toEqual(["Anna", "Anna"]);
     // declared winner (tournament): their unfinished leg is no candidate
     expect(opponentCandidates([past({}, { legs: [cutShort], decidedWinner: "a" })], filter)).toEqual([]);
+  });
+});
+
+describe("shuffling the opponent's visits", () => {
+  const scored = (...darts: Dart[]) => ({ darts, isBust: false });
+  const [one, two, three, four, five] = [1, 2, 3, 4, 5].map((n) => scored(S(n), MISS, MISS));
+  const none = scored(MISS, MISS, MISS);
+  const bust = { darts: [T(20)], isBust: true };
+  const finish = scored(T(20));
+  /** Always draws the first: [a, b, c] becomes [b, c, a]. */
+  const first = () => 0;
+
+  it("mixes everything before the finish", () => {
+    expect(shuffleVisits([one, two, three, finish], "single", first)).toEqual([two, three, one, finish]);
+  });
+
+  it("keeps busts in place and mixes only between them, so each happens at the same rest", () => {
+    expect(shuffleVisits([one, two, bust, three, four, five, finish], "single", first)).toEqual([
+      two,
+      one,
+      bust,
+      four,
+      five,
+      three,
+      finish,
+    ]);
+  });
+
+  it("with double or triple in, leaves everything up to the first points as it was", () => {
+    for (const inRule of ["double", "triple"] as const) {
+      expect(shuffleVisits([none, bust, one, two, three, finish], inRule, first)).toEqual([none, bust, one, three, two, finish]);
+    }
+  });
+
+  it("changes nothing when there is nothing between", () => {
+    expect(shuffleVisits([finish], "single", first)).toEqual([finish]);
+    expect(shuffleVisits([none, finish], "double", first)).toEqual([none, finish]);
   });
 });
 
