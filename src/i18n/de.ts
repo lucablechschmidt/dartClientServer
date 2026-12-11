@@ -385,6 +385,8 @@ export const de = {
       anyAverage: "egal",
       customAverage: "Eigener Wert",
       start: "Starten",
+      resume: "Weiterspielen",
+      resumeFacts: "{start} · Rest {rest} · Bot {bot}",
       summaryAverage: "Average bis {n}",
       summaryAny: "Average egal",
       errors: {

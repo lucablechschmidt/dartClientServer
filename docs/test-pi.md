@@ -107,6 +107,7 @@ Plan: `m15-plan.md` §7.
 
 - [ ] Checkouts am Handy: ein paar Finishes werfen, mit Undo zurück ins vorige Finish und einmal neu laden; beenden zeigt die Zusammenfassung.
 - [ ] Random Player am Handy bis zum Ende, mit Undo und einem Reload mittendrin; vor dem Ende ist der Gegner nirgends zu erkennen.
+- [ ] Random Player mittendrin verlassen und übers Menü zurück: „Weiterspielen“ führt ins laufende Spiel.
 - [ ] Danach sind Statistik, Rangliste, Erfolge und Verlauf unverändert.
 
 ## Nachträge ohne eigenen Plan (11.–19.11.2026)

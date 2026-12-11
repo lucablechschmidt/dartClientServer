@@ -6,11 +6,21 @@ import { RuleTile, ruleChoices, SCORE_CHOICES, ScoreChoice, SetupCard, StartBar,
 import { isStoredOpponent, opponentKey } from "@/components/training/opponent-storage";
 import { useStored } from "@/components/training/use-stored";
 import { BackButton } from "@/components/ui/back-button";
+import { CardLinkRow, CardList } from "@/components/ui/card-list";
 import type { Choice } from "@/components/ui/choice-menu";
 import { PageFrame } from "@/components/ui/page-frame";
 import { useAsyncAction } from "@/components/ui/use-async-action";
 import type { InvalidInput } from "@/domain/game";
-import { newOpponentTraining, type FindOpponentResult, type OpponentFilter } from "@/domain/training/opponent";
+import {
+  legOf,
+  ME,
+  newOpponentTraining,
+  OPPONENT,
+  type FindOpponentResult,
+  type OpponentFilter,
+  type OpponentTraining,
+} from "@/domain/training/opponent";
+import { isLegFinished, scoreOf } from "@/domain/x01/selectors";
 import type { Texts } from "@/i18n/de";
 
 type Props = {
@@ -26,11 +36,31 @@ const ANY = 0;
 const AVERAGES = [40, 50, 60, 80];
 const AVERAGE_RANGE = { min: 20, max: 180 };
 
-/** Setup of "Random Player" (m15-plan §3.3): start score and rules like in X01, and the opponent's maximum average. */
+/** The row back into a training that is not over yet. */
+function Resume({ training, texts: t }: { training: OpponentTraining; texts: Texts["training"]["randomPlayer"] }) {
+  const leg = legOf(training);
+  if (isLegFinished(leg)) return null;
+  const facts = t.resumeFacts
+    .replace("{start}", String(leg.rules.startScore))
+    .replace("{rest}", String(scoreOf(leg, ME)))
+    .replace("{bot}", String(scoreOf(leg, OPPONENT)));
+  return (
+    <CardList label={t.resume}>
+      <CardLinkRow href="/training/random-player/play" label={t.resume} subtitle={facts} />
+    </CardList>
+  );
+}
+
+/**
+ * Setup of "Random Player" (m15-plan §3.3): start score and rules like in X01, and the opponent's maximum average.
+ * A running training can be taken up again; starting a new one replaces it.
+ */
 export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Props) {
   const t = texts.randomPlayer;
   const router = useRouter();
-  const [, save] = useStored(opponentKey(playerId), isStoredOpponent);
+  const [stored, save] = useStored(opponentKey(playerId), isStoredOpponent);
+  /** What was stored when "start" was tapped: the new training must not show up here before the screen changes. */
+  const [before, setBefore] = useState(stored);
   const [startScore, setStartScore] = useState(501);
   const [inRule, setInRule] = useState<Rule>("single");
   const [outRule, setOutRule] = useState<Rule>("double");
@@ -48,6 +78,7 @@ export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Pro
   });
   const averages: Choice<number>[] = [...AVERAGES.map((value) => ({ value, label: String(value) })), { value: ANY, label: t.anyAverage }];
   const averageText = maxAverage === ANY ? t.summaryAny : t.summaryAverage.replace("{n}", String(maxAverage));
+  const shown = find.pending ? before : stored;
 
   return (
     <div className="flex flex-1 flex-col bg-bg-grouped px-4 text-fg">
@@ -59,6 +90,7 @@ export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Pro
           <h1 className="text-title font-bold tracking-tight">{t.title}</h1>
           <p className="text-sm text-fg-muted">{texts.title}</p>
         </div>
+        {shown && !shown.aborted && <Resume training={shown.training} texts={t} />}
         <SetupCard>
           <ScoreChoice
             title={setupTexts.startScore}
@@ -105,7 +137,10 @@ export function OpponentSetup({ playerId, texts, setupTexts, back, onFind }: Pro
         type="button"
         disabled={find.pending}
         aria-busy={find.pending || undefined}
-        onClick={() => find.run(filter)}
+        onClick={() => {
+          setBefore(stored);
+          find.run(filter);
+        }}
       />
     </div>
   );

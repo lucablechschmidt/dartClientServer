@@ -98,6 +98,13 @@ test("M15: play against a random player, who is only named at the end", async ({
   await shot(admin, "training-random-player");
   await admin.reload();
   await expect(admin.getByText(r.bot, { exact: true })).toBeVisible();
+  // leaving through the menu: the setup leads back into the running training
+  await admin.goto("/training/random-player");
+  await settled(admin);
+  await noViolations(admin, "setup with a running training");
+  await shot(admin, "training-random-player-resume");
+  await admin.getByRole("link", { name: new RegExp(`^${r.resume}`) }).click();
+  await admin.waitForURL(/\/training\/random-player\/play/);
   for (let visit = 0; visit < 60 && !(await lost.isVisible()); visit++) {
     await expect(b.key("0").or(lost).first()).toBeEnabled();
     if (await lost.isVisible()) break;
