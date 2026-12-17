@@ -9,7 +9,7 @@
 ## 0. Vorbereitung
 
 - [x] Aktuellen Stand deployen; was läuft: `ssh pi 'grep IMAGE_TAG darts/.env'`.
-- [ ] Mindestens zwei Handys mit Login, eines davon im Mobilfunk ohne WLAN.
+- [x] Mindestens zwei Handys mit Login, eines davon im Mobilfunk ohne WLAN.
 - Vieles lässt sich an einem Abend verbinden: das Best-of-3 aus M5 ist das aus M6 (mit Flugmodus), ein 180er darin deckt M10 ab, und das Match eignet sich zum Nachrechnen für M8. Für M9 braucht es vier bzw. sechs Spieler (Gäste gehen auch).
 
 ---
@@ -19,14 +19,14 @@
 Plan: `archive/m5-plan.md` §0, §7.
 
 - [x] Best-of-3-Legs-Match zu zweit am Board: Leg-Sieg-Screen, Anwurf wechselt pro Leg, Undo über die Leg-Grenze zurück ins vorige Leg.
-- [ ] 4-Spieler-Spiel mit Platzierungen bis Platz 4; der Letzte kann zu Ende spielen oder aufgeben.
+- [x] 4-Spieler-Spiel mit Platzierungen bis Platz 4; der Letzte kann zu Ende spielen oder aufgeben.
 - [x] Historie zeigt beendete und abgebrochene Matches.
 
 ## M6 – Robustheit am Board
 
 Plan: `archive/m6-plan.md` §0, §6.
 
-- [ ] Komplettes Best-of-3 am Board mit zwei bis vier Mitspielern, Handy im Mobilfunk ohne WLAN.
+- [x] Komplettes Best-of-3 am Board mit zwei bis vier Mitspielern, Handy im Mobilfunk ohne WLAN.
 - [ ] Während des Matches den Flugmodus etwa eine Minute einschalten, weiterwerfen, wieder ausschalten: nichts geht verloren. Notieren, was die Statuszeile gezeigt hat.
 - [ ] Was auffällt (Schriftgrößen, Tippfehler am Keypad, Verzögerungen) unten eintragen; wird als Nachbesserung in M6 erledigt.
 
@@ -42,44 +42,44 @@ Plan: `archive/m7-plan.md` §0, §7.
 
 Plan: `archive/m8-plan.md` §0, §7, §8.
 
-- [ ] Ein reales X01-Match aussuchen und für einen Spieler von Hand nachrechnen: Average, First-9, 180er, Highest Finish, Best Leg. Alle Kennzahlen stimmen mit `/account/stats` und `/match/[id]/stats`.
-- [ ] Elo eines Modus an zwei, drei Matches von Hand nachrechnen (Start 1000, K 32; Mehrspieler-Match: jeder gegen jeden mit K/√(n−1), zu viert bei 1000: +28, +9, −9, −28), stimmt mit `/account/rankings`.
-- [ ] Turnier mit festgelegter Setzliste startet in der angetippten Reihenfolge.
+- [x] Ein reales X01-Match aussuchen und für einen Spieler von Hand nachrechnen: Average, First-9, 180er, Highest Finish, Best Leg. Alle Kennzahlen stimmen mit `/account/stats` und `/match/[id]/stats`.
+- [x] Elo eines Modus an zwei, drei Matches von Hand nachrechnen (Start 1000, K 32; Mehrspieler-Match: jeder gegen jeden mit K/√(n−1), zu viert bei 1000: +28, +9, −9, −28), stimmt mit `/account/rankings`.
+- [x] Turnier mit festgelegter Setzliste startet in der angetippten Reihenfolge.
 - [x] Performance: siehe §Messungen unten (19.11.2026, höchstens 90 ms).
 
 ## M9 – Turniere
 
 Plan: `archive/m9-plan.md` §0, §5.
 
-- [ ] Round Robin zu viert komplett über die App; die Tabelle stimmt mit der Handrechnung.
-- [ ] K.-o. zu sechst mit Freilosen läuft bis zum Finale.
+- [x] Round Robin zu viert komplett über die App; die Tabelle stimmt mit der Handrechnung.
+- [x] K.-o. zu sechst mit Freilosen läuft bis zum Finale.
 
 ## M10 – Achievements
 
 Plan: `archive/m10-plan.md` §0, §7.
 
-- [ ] Ein 180er im Spiel zeigt den Banner „Neu für …“ auf dem Sieg-Screen.
-- [ ] Danach steht er unter Konto → Erfolge.
-- [ ] Undo vom Sieg-Screen nimmt ihn wieder weg.
-- [ ] Alte Spiele mit 180ern zählen sofort (Galerie eines Spielers mit älterem 180er prüfen).
+- [x] Ein 180er im Spiel zeigt den Banner „Neu für …“ auf dem Sieg-Screen.
+- [x] Danach steht er unter Konto → Erfolge.
+- [x] Undo vom Sieg-Screen nimmt ihn wieder weg.
+- [x] Alte Spiele mit 180ern zählen sofort (Galerie eines Spielers mit älterem 180er prüfen).
 
 ## M11 – Sound und Komfort am Board
 
 Plan: `m11-plan.md` §1, §2, §5.
 
-- [ ] Ein 180er (T20 T20 T20) spielt einen der drei Töne auf dem Host-Handy, egal wer geworfen hat.
-- [ ] Derselbe 180er klingt auch auf einem Zuschauer-Handy, das das Match nur ansieht (dort vorher einmal irgendwo getippt, sonst sperrt der Browser den Ton).
-- [ ] Undo nach einem 180er und Neuladen der Seite spielen ihn nicht noch einmal.
-- [ ] Konto → Ton „Aus“: dieses Gerät bleibt beim nächsten 180er still, die anderen nicht.
+- [x] Ein 180er (T20 T20 T20) spielt einen der drei Töne auf dem Host-Handy, egal wer geworfen hat.
+- [x] Derselbe 180er klingt auch auf einem Zuschauer-Handy, das das Match nur ansieht (dort vorher einmal irgendwo getippt, sonst sperrt der Browser den Ton).
+- [x] Undo nach einem 180er und Neuladen der Seite spielen ihn nicht noch einmal.
+- [x] Konto → Ton „Aus“: dieses Gerät bleibt beim nächsten 180er still, die anderen nicht.
 - [ ] Eine gedrückte Taste leuchtet am Board sichtbar auf, auch bei schnellem Tippen und in Hell und Dunkel.
-- [ ] SplitScore-Matchverlauf (`m11-plan.md` §4): nach einem echten SplitScore-Spiel „Statistik“ auf dem Sieg-Screen; jede Runde stimmt mit dem Gespielten überein (Darts, Punkte, halbiert, Stand), auch über `/history` geöffnet; die Tabelle passt mit drei Spielern aufs Handy.
+- [x] SplitScore-Matchverlauf (`m11-plan.md` §4): nach einem echten SplitScore-Spiel „Statistik“ auf dem Sieg-Screen; jede Runde stimmt mit dem Gespielten überein (Darts, Punkte, halbiert, Stand), auch über `/history` geöffnet; die Tabelle passt mit drei Spielern aufs Handy.
 
 ## M12 – Betrieb und Härtung
 
 Plan: `archive/m12-plan.md` §5, §6.
 
 - [x] iPhone (Safari) → Teilen → „Zum Home-Bildschirm“ (19.11.2026): Name „DART“, Dartscheiben-Icon; Start vom Icon ohne Browserleiste, die Anmeldung bleibt erhalten.
-- [ ] Falls ein Android-Handy mitspielt: Android (Chrome) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“: dasselbe; das Icon wird von der runden Maske nicht beschnitten.
+- [x] Falls ein Android-Handy mitspielt: Android (Chrome) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“: dasselbe; das Icon wird von der runden Maske nicht beschnitten.
 - [ ] Im Vollbild ein Match zählen: oben und unten nichts verdeckt (Notch, Home-Leiste), Hell und Dunkel.
 - [x] Rate-Limit pro Gerät (E18, bestanden 19.11.2026): auf Handy A (Mobilfunk) zehnmal mit falschem Passwort anmelden, der elfte Versuch meldet „zu viele Versuche“; Handy B (anderes Netz) kann sich sofort anmelden.
 - [x] Sicherheits-Header über den Funnel (19.11.2026, alle da): `curl -sI https://<pi>.<tailnet>.ts.net/login` zeigt `content-security-policy`, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy: same-origin` (`archive/m12-plan.md` §5a).
@@ -105,8 +105,8 @@ Plan: `archive/m14-plan.md` §0, §4.4, §5.
 
 Plan: `m15-plan.md` §7.
 
-- [ ] Checkouts am Handy: ein paar Finishes werfen, mit Undo zurück ins vorige Finish und einmal neu laden; beenden zeigt die Zusammenfassung.
-- [ ] Random Player am Handy bis zum Ende, mit Undo und einem Reload mittendrin; vor dem Ende ist der Gegner nirgends zu erkennen.
+- [x] Checkouts am Handy: ein paar Finishes werfen, mit Undo zurück ins vorige Finish und einmal neu laden; beenden zeigt die Zusammenfassung.
+- [x] Random Player am Handy bis zum Ende, mit Undo und einem Reload mittendrin; vor dem Ende ist der Gegner nirgends zu erkennen.
 - [ ] Random Player mittendrin verlassen und übers Menü zurück: „Weiterspielen“ führt ins laufende Spiel.
 - [ ] Danach sind Statistik, Rangliste, Erfolge und Verlauf unverändert.
 
@@ -121,10 +121,10 @@ Features, die nach dem Archivieren der Pläne direkt umgesetzt wurden (Commits v
 - [x] SplitScore: das erste Ziel (15) steht neben dem Anwurf-Hinweis.
 - [x] Spielregeln: der Info-Knopf im Setup jedes Modus zeigt die Regeln, die Abschnitte klappen auf und zu.
 - [ ] Ein abgebrochenes Spiel steht in keiner Statistik und ist am Tag nach dem Start aus der Historie verschwunden.
-- [ ] Historie `/history`: Filter nach Modus, „Weitere laden“ holt die nächsten 25.
+- [x] Historie `/history`: Filter nach Modus, „Weitere laden“ holt die nächsten 25.
 - [x] Statistik: ein Tipp auf ein Feld der Dartscheibe zeigt Single, Double und Triple getrennt; Cricket und SplitScore zeigen Highscore und Durchschnitt der Punkte am Spielende.
 - [x] Rangliste: der Elo-Verlauf zeigt die eigene Linie, ein Tipp auf einen Namen blendet dessen Linie ein und aus (höchstens fünf).
-- [ ] Ein Mehrspieler-Match (drei oder vier Spieler) verändert die Elo aller Teilnehmer (E8, 19.11.2026); ein Match mit Gast nicht.
+- [x] Ein Mehrspieler-Match (drei oder vier Spieler) verändert die Elo aller Teilnehmer (E8, 19.11.2026); ein Match mit Gast nicht.
 - [x] Erfolg „JJ „Nine“ McCarthy“: T1 T1 T1 in einer Aufnahme (nicht in Cricket) steht danach unter Konto → Erfolge.
 - [ ] „Kontrast erhöhen“ in den Bedienungshilfen des Handys macht Grau und Blau dunkler.
 
